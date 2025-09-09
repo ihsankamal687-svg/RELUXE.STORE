@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta property="og:site_name" content="Riluxe Store">
+<meta name="description" content="Riluxe Store - Toko online produk fashion berkualitas dan harga terjangkau.">
+    <title>RILUXE Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles */
+        .product-card {
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .cart-item {
+            transition: all 0.2s ease;
+        }
+        .cart-item:hover {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="https://riluxestore.com" class="text-2xl font-bold hover:underline">Riluxe Store</a>
+            <div class="flex items-center space-x-6">
+                <a href="#products" class="hover:text-blue-200">Produk</a>
+                <button id="cartButton" class="relative hover:text-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-blue-500 to-blue-700 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Selamat Datang di Toko Kami</h1>
+            <p class="text-xl mb-8">Temukan produk terbaik dengan harga terjangkau</p>
+            <a href="#products" class="bg-white text-blue-600 px-6 py-2 rounded-lg font-medium hover:bg-gray-100 transition">Belanja Sekarang</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Products Section -->
+        <section id="products" class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 border-b pb-2">Daftar Produk</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="gambar/kameja.jpg" alt="Kemeja pria casual berwarna biru navy dengan bahan katun lembut" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Kemeja Casual</h3>
+                        <p class="text-gray-600 mb-2">Kemeja pria dengan bahan katun lembut</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">Rp 199.000</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition" data-id="1" data-name="Kemeja Casual" data-price="199000">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="gambar/ChatGPT Image 6 Agu 2025, 02.02.07.png"Jam tangan analog stainless steel dengan tali kulit hitam" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Jam Tangan</h3>
+                        <p class="text-gray-600 mb-2">Jam tangan pria elegan</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">Rp 350.000</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition" data-id="2" data-name="Jam Tangan" data-price="450000">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="gambar/adidas.avif" alt="Sepatu sneaker putih dengan sol tebal dan detil warna hitam" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Sneakers Sport</h3>
+                        <p class="text-gray-600 mb-2">Sepatu nyaman untuk sehari-hari</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">Rp 2.300.000</span>
+                            <button class="add-to-cart bg-blue-600 text-whites px-3 py-1 rounded hover:bg-blue-700 transition" data-id="3" data-name="Sneakers Sport" data-price="350000">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="gambar/ChatGPT Image 6 Agu 2025, 02.12.32.png" alt="Tas ransel laptop hitam dengan banyak kompartemen dan bahan water resistant" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Tas Laptop</h3>
+                        <p class="text-gray-600 mb-2">laptop Macbook Pro M2</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-blue-600">Rp 14.000.000</span>
+                            <button class="add-to-cart bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition" data-id="4" data-name="Tas Laptop" data-price="275000">+ Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Modal -->
+        <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="absolute right-0 top-0 h-full w-full sm:w-96 bg-white shadow-lg overflow-y-auto">
+                <div class="p-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Keranjang Belanja</h3>
+                        <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="cartItems" class="space-y-4">
+                        <!-- Cart items will be added here dynamically -->
+                        <p id="emptyCartMessage" class="text-center py-8">Keranjang Anda masih kosong</p>
+                    </div>
+
+                    <div id="cartSummary" class="mt-6 border-t pt-4 hidden">
+                        <div class="flex justify-between mb-2">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between mb-4">
+                            <span>Total:</span>
+                            <span id="total" class="font-bold">Rp 0</span>
+                        </div>
+                        <button id="checkoutButton" class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="bg-white rounded-lg shadow-lg w-full sm:w-96 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Form Checkout</h3>
+                        <button id="closeCheckout" class="text-gray-500 hover:text-gray-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <form id="checkoutForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="name">Nama Lengkap</label>
+                            <input type="text" id="name" class="w-full px-3 py-2 border rounded" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="email">Email</label>
+                            <input type="email" id="email" class="w-full px-3 py-2 border rounded" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="phone">Nomor HP</label>
+                            <input type="tel" id="phone" class="w-full px-3 py-2 border rounded" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="address">Alamat</label>
+                            <textarea id="address" rows="3" class="w-full px-3 py-2 border rounded" required></textarea>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Metode Pembayaran</label>
+                            <select id="paymentMethod" class="w-full px-3 py-2 border rounded">
+                                <option value="bank">Transfer Bank</option>
+                                <option value="cod">COD (Bayar di Tempat)</option>
+                                <option value="e-wallet">E-Wallet</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Konfirmasi Pesanan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Confirmation Modal -->
+        <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="bg-white rounded-lg shadow-lg w-full sm:w-96 p-6 text-center">
+                    <div class="mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Pesanan Berhasil!</h3>
+                    <p class="mb-6">Terima kasih telah berbelanja di toko kami. Kami akan mengirimkan detail pesanan ke email Anda.</p>
+                    <button id="closeConfirmation" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Kembali Berbelanja</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">
+    <a href="https://riluxestore.com" class="hover:underline">Riluxe Store</a> 
+</h3>
+                    <p>Toko online sederhana dengan produk berkualitas dan harga terjangkau.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Kontak</h3>
+                    <p>Email: riluxeshop@gmail.com</p>
+                    <p>Telepon: +62 882 2917 1323</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Jam Operasional</h3>
+                    <p>Senin - Jumat: 09:00 - 18:00</p>
+                    <p>Sabtu: 09:00 - 15:00</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+                <p>&copy; 2025 RiluxeShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        // DOM Elements
+        const cartButton = document.getElementById('cartButton');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const cartSummary = document.getElementById('cartSummary');
+        const subtotalElement = document.getElementById('subtotal');
+        const totalElement = document.getElementById('total');
+        const cartCount = document.getElementById('cartCount');
+        const checkoutButton = document.getElementById('checkoutButton');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const closeCheckout = document.getElementById('closeCheckout');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const closeConfirmation = document.getElementById('closeConfirmation');
+        const checkoutForm = document.getElementById('checkoutForm');
+        
+        // Format price to IDR
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+        }
+        
+        // Add to cart
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const price = parseInt(button.getAttribute('data-price'));
+                
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.id === id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id,
+                        name,
+                        price,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                showNotification(`${name} ditambahkan ke keranjang`);
+            });
+        });
+        
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items list
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartSummary.classList.add('hidden');
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                cartSummary.classList.remove('hidden');
+                
+                cartItems.innerHTML = '';
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item bg-gray-50 p-3 rounded';
+                    itemElement.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-medium">${item.name}</h4>
+                                <p class="text-gray-600">${formatPrice(item.price)}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="decrease-quantity text-blue-600 hover:text-blue-800" data-id="${item.id}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="increase-quantity text-blue-600 hover:text-blue-800" data-id="${item.id}">+</button>
+                                <button class="remove-item text-red-600 hover:text-red-800 ml-2" data-id="${item.id}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(itemElement);
+                });
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.increase-quantity').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const id = button.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        item.quantity += 1;
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.decrease-quantity').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const id = button.getAttribute('data-id');
+                        const item = cart.find(item => item.id === id);
+                        
+                        if (item.quantity > 1) {
+                            item.quantity -= 1;
+                        } else {
+                            cart = cart.filter(item => item.id !== id);
+                        }
+                        
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const id = button.getAttribute('data-id');
+                        cart = cart.filter(item => item.id !== id);
+                        updateCart();
+                    });
+                });
+                
+                // Update totals
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                subtotalElement.textContent = formatPrice(subtotal);
+                totalElement.textContent = formatPrice(subtotal);
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('opacity-0', 'transition-opacity', 'duration-500');
+                setTimeout(() => notification.remove(), 500);
+            }, 2000);
+        }
+        
+        // Toggle cart modal
+        cartButton.addEventListener('click', () => {
+            cartModal.classList.remove('hidden');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.add('hidden');
+        });
+        
+        // Checkout
+        checkoutButton.addEventListener('click', () => {
+            cartModal.classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+        });
+        
+        closeCheckout.addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+        });
+        
+        // Order confirmation
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Here you would normally send the order to a server
+            console.log('Order submitted:', {
+                customer: {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value
+                },
+                paymentMethod: document.getElementById('paymentMethod').value,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            });
+            
+            checkoutModal.classList.add('hidden');
+            confirmationModal.classList.remove('hidden');
+            cart = [];
+            updateCart();
+        });
+        
+        closeConfirmation.addEventListener('click', () => {
+            confirmationModal.classList.add('hidden');
+            checkoutForm.reset();
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.add('hidden');
+            }
+            
+            if (e.target === checkoutModal) {
+                checkoutModal.classList.add('hidden');
+            }
+            
+            if (e.target === confirmationModal) {
+                confirmationModal.classList.add('hidden');
+                checkoutForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>
